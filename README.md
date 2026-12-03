@@ -1,5 +1,9 @@
 # 🐆 Cheetah DIY — 2-Axis Digital Bubble Level & Angle Finder
 
+
+https://github.com/user-attachments/assets/54de2add-90c8-4206-a680-bcf641894ecd
+
+
 A compact, workshop-grade **Digital Spirit Level & Angle Finder** built with the **ESP32-C6 Super Mini**, a **1.28" GC9A01 Round TFT Display**, and a **BMI160 6-Axis IMU**.
 
 ---
