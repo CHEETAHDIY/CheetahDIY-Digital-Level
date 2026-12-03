@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheetah DIY | 2-Axis Digital Level Web Flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --card-bg: #121215;
+      --panel-bg: #1a1a1f;
+      --orange-primary: #ff6a00;
+      --orange-glow: rgba(255, 106, 0, 0.25);
+      --gold-accent: #f5b041;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --border-subtle: #27272a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 106, 0, 0.14) 0%, transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--orange-primary);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px var(--orange-glow);
+    }
+
+    /* Channel Banner Header */
+    .banner {
+      background: linear-gradient(135deg, #181412 0%, #0d0d10 50%, #1f140c 100%);
+      padding: 26px 20px 44px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .motto {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--gold-accent);
+      text-transform: uppercase;
+      text-shadow: 0 0 18px rgba(245, 176, 65, 0.45);
+    }
+
+    /* Profile Avatar */
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -36px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid var(--orange-primary);
+      background-color: #1f1f23;
+      object-fit: cover;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .channel-name {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .channel-handle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 22px 28px 28px 28px;
+      text-align: center;
+    }
+
+    .project-badge {
+      display: inline-block;
+      background: rgba(255, 106, 0, 0.12);
+      border: 1px solid rgba(255, 106, 0, 0.4);
+      color: #ff8533;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* Hardware Specs Pills */
+    .specs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .spec-pill {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      color: #e4e4e7;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .spec-pill span {
+      color: var(--orange-primary);
+      margin-right: 4px;
+    }
+
+    /* Flasher Box */
+    .flasher-box {
+      background-color: var(--panel-bg);
+      border: 1px solid #2e2e34;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    esp-web-install-button {
+      --esp-tools-button-color: #ff6a00;
+      --esp-tools-button-text-color: #ffffff;
+    }
+
+    .helper-text {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: #71717a;
+      line-height: 1.5;
+    }
+
+    /* Social & Project Links */
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+    }
+
+    .link-btn {
+      text-decoration: none;
+      color: #d4d4d8;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .link-btn:hover {
+      border-color: var(--orange-primary);
+      color: #ffffff;
+      background-color: rgba(255, 106, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Banner matching YouTube Channel Art -->
+    <div class="banner">
+      <div class="motto">YOU CAN CREATE TOO</div>
+    </div>
+
+    <!-- Profile Avatar & Channel Identity -->
+    <div class="profile-section">
+      <img class="avatar" src="https://github.com/CHEETAHDIY.png" alt="Cheetah DIY Avatar" />
+      <div class="channel-name">Cheetah DIY</div>
+      <div class="channel-handle">@CheetahDIY • Electrical Engineering &amp; 3D Printing</div>
+    </div>
+
+    <!-- Main Installer Section -->
+    <div class="content">
+      <div class="project-badge">Official Firmware Web Flasher</div>
+      <h1>Pocket Digital Bubble Level</h1>
+      <p class="description">
+        Plug your <strong>ESP32-C6 Super Mini</strong> into your PC via USB and click Install to flash the 2-Axis Digital Level firmware directly from your browser.
+      </p>
+
+      <div class="specs">
+        <div class="spec-pill"><span>●</span>ESP32-C6</div>
+        <div class="spec-pill"><span>●</span>GC9A01 Round TFT</div>
+        <div class="spec-pill"><span>●</span>BMI160 IMU</div>
+      </div>
+
+      <div class="flasher-box">
+        <esp-web-install-button manifest="./manifest.json"></esp-web-install-button>
+        <div class="helper-text">
+          Works on Desktop <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>.<br />
+          Tip: If the USB port doesn't appear, hold the <strong>BOOT</strong> button while plugging in the cable.
+        </div>
+      </div>
+
+      <!-- Channel & Project Links -->
+      <div class="links">
+        <a class="link-btn" href="https://www.youtube.com/@CheetahDIY" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="link-btn" href="https://github.com/CHEETAHDIY" target="_blank" rel="noopener">💻 GitHub</a>
+        <a class="link-btn" href="https://cults3d.com/en/users/dadakamy/3d-models/" target="_blank" rel="noopener">🧊 3D STL Files</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
