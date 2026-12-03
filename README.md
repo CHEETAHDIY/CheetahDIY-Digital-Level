@@ -2,6 +2,7 @@
 
 
 https://github.com/user-attachments/assets/54de2add-90c8-4206-a680-bcf641894ecd
+<img width="2048" height="2048" alt="Gemini_Generated_Image_xp2853xp2853xp28" src="https://github.com/user-attachments/assets/4850c002-b379-4f66-b60d-3a7e3e7aa897" />
 
 
 A compact, workshop-grade **Digital Spirit Level & Angle Finder** built with the **ESP32-C6 Super Mini**, a **1.28" GC9A01 Round TFT Display**, and a **BMI160 6-Axis IMU**.
